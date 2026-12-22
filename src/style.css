@@ -253,3 +253,65 @@ footer {
     flex-wrap: wrap;
   }
 }
+
+:root {
+  --accent: #82e1df;
+}
+body {
+  background: #07101e;
+  color: #def4fc;
+  font-family: monospace;
+}
+main {
+  max-width: 1450px;
+}
+section,
+.stats {
+  background: #101d30;
+  border: 1px solid #2b3d51;
+  border-radius: 4px;
+}
+p,
+footer {
+  color: #aabdd2;
+}
+button {
+  color: #041323;
+}
+nav,
+td,
+th,
+footer {
+  border-color: #29405a;
+}
+.sky {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  background: radial-gradient(ellipse at center, #183049, transparent);
+  margin: 12px 0;
+}
+.sky circle {
+  cursor: crosshair;
+}
+.sky circle:hover {
+  stroke: white;
+  stroke-width: 4;
+}
+aside {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.hist {
+  overflow: hidden;
+}
+.stats {
+  padding: 14px 22px;
+}
+.stats b {
+  font-size: 24px;
+}

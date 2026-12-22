@@ -8,6 +8,10 @@
 
 A reference CPU run on the December 22, 2026 archive extract used 5,831 training objects and 1,497 held out objects. A score cutoff of 0.70 selected 275 signals, including 259 of the 525 confirmed planets. Precision was 94.2% and recall was 49.3%. Reviewing every object gives 35.1% precision. A team trying to minimize missed planets should lower the cutoff.
 
+## Working with your data
+
+Hover or select a point to inspect the catalog ID, orbital period, transit depth and score. Axes use logarithmic spacing. Dim points fall below the review threshold. Gold marks known false positives and cyan marks confirmed objects. Download the filtered queue for follow up.
+
 ## Method
 
 Python queries the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) cumulative Kepler Objects of Interest table via TAP. The extraction drops missing features and undetermined candidates. Host IDs determine five stable buckets. One is reserved for evaluation. The model gets no identifiers or disposition flags.

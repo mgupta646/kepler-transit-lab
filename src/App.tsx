@@ -13,6 +13,7 @@ export default function App() {
       .then(set)
       .catch(() => report(-1));
   }, []);
+  const [selected, pick] = useState<Score>();
   const m = metrics(rows, cut / 100);
   if (!rows.length)
     return (
@@ -27,6 +28,61 @@ export default function App() {
     );
   return (
     <>
+      <aside>
+        <strong>Orbital period × transit depth</strong>
+        <span>Gold · false positive　 Cyan · confirmed</span>
+      </aside>
+      <svg
+        className="sky"
+        role="img"
+        aria-label="Scatter plot of catalog objects"
+        viewBox="0 0 1040 315"
+      >
+        {[0.1, 1, 10, 100, 1000].map((v, i) => (
+          <g key={i}>
+            <path d={"M" + (60 + 230 * i) + " 5v275"} stroke="#304159" />
+            <text x={55 + 230 * i} y={304} fill="#a4bacf">
+              {v} d
+            </text>
+          </g>
+        ))}
+        {[1, 10, 100, 1000, 10000, 100000, 1000000].map((v, i) => (
+          <g key={i}>
+            <path d={"M60 " + (280 - i * 45) + "h930"} stroke="#253950" />
+            <text y={280 - i * 45} x={1} fontSize="11" fill="#a4bacf">
+              {v}
+            </text>
+          </g>
+        ))}
+        {rows.map((r) => (
+          <circle
+            key={r.name}
+            cx={Math.max(60, Math.min(1000, 290 + 230 * Math.log10(r.period)))}
+            cy={Math.max(
+              8,
+              Math.min(280, 280 - 45 * Math.log10(Math.max(1, r.depth))),
+            )}
+            r={selected === r ? 6 : 2.7}
+            onMouseEnter={() => pick(r)}
+            onClick={() => pick(r)}
+            opacity={r.p >= cut / 100 ? 1 : 0.24}
+            fill={r.y ? "#80f6e2" : "#ffb063"}
+          >
+            <title>{r.name}</title>
+          </circle>
+        ))}
+      </svg>
+      <aside>
+        {selected
+          ? selected.name +
+            " · " +
+            selected.period.toFixed(3) +
+            " days · " +
+            selected.depth +
+            " ppm · " +
+            pct(selected.p)
+          : "Select a point to inspect a signal. Vertical axis in ppm."}
+      </aside>
       <Stats
         items={{
           "Signals selected": m.chosen.length,
